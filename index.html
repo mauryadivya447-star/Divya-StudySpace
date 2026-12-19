@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8065c9">
+    <meta name="description" content="Divya's personal BCA study planner.">
+    <title>Divya's StudySpace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-theme="lavender">
+
+    <div class="app" id="appScreen">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+                <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Hide sidebar"
+                    aria-expanded="true" aria-controls="sidebar">
+                    ☰
+                </button>
+            </div>
+
+            <p class="side-label">MENU</p>
+
+            <button class="nav-btn active" data-section="dashboard" type="button">
+                ⌂ Dashboard
+            </button>
+
+            <button class="nav-btn" data-section="planner" type="button">
+                ▦ Study Planner
+            </button>
+
+            <button class="nav-btn" data-section="subjects" type="button">
+                ▤ Subjects
+            </button>
+
+            <button class="nav-btn" data-section="progress" type="button">
+                ◷ My Progress
+            </button>
+
+            <button class="nav-btn" data-section="focus" type="button">
+                🎯 Focus Mode
+            </button>
+
+            <div class="sidebar-bottom">
+                <p class="side-label">APPEARANCE</p>
+
+                <label class="visually-hidden" for="themeSelect">Choose theme</label>
+
+                <select id="themeSelect">
+                    <option value="lavender">Lavender Dream</option>
+                    <option value="midnight">Midnight Blue</option>
+                    <option value="mint">Fresh Mint</option>
+                    <option value="rose">Soft Rose</option>
+                </select>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+
+                <div class="user-pill">
+                    <span class="avatar" id="avatar">D</span>
+                    <span id="userName">Divya</span>
+                </div>
+            </header>
+
+            <p id="appMessage" class="app-message" role="status" aria-live="polite"></p>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page-section">
+
+                <!-- WELCOME -->
+                <div class="welcome-card">
+
+                    <div class="welcome-content">
+
+                        <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+
+                        <h1 id="welcomeGreeting">Good evening, Divya!</h1>
+
+                        <p id="welcomeDate" class="welcome-date"></p>
+
+                        <h2>Your goals are closer than you think.</h2>
+
+                        <p class="welcome-description">
+                            Every focused session brings you one step forward.
+                            Keep learning, keep growing.
+                        </p>
+
+                        <button class="welcome-button" data-go="planner" type="button">
+                            Start Studying <span>→</span>
+                        </button>
+
+                        <blockquote class="welcome-quote">
+                            "A little progress each day adds up to meaningful results."
+                        </blockquote>
+
+                    </div>
+
+                    <div class="welcome-icon" aria-hidden="true">✦</div>
+
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon purple-icon">▤</div>
+                            <span class="stat-label">ALL TASKS</span>
+                        </div>
+                        <h2 id="totalTaskCount">0</h2>
+                        <p>Total Study Tasks</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon green-icon">✓</div>
+                            <span class="stat-label">ACHIEVEMENT</span>
+                        </div>
+                        <h2 id="completedCount">0</h2>
+                        <p>Completed Tasks</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon orange-icon">◷</div>
+                            <span class="stat-label">LEARNING TIME</span>
+                        </div>
+                        <h2 id="studyHoursCount">0h</h2>
+                        <p>Total Study Hours</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon pink-icon">♨</div>
+                            <span class="stat-label">CONSISTENCY</span>
+                        </div>
+                        <h2 id="studyStreakCount">0</h2>
+                        <p>Day Study Streak</p>
+                    </div>
+
+                </div>
+
+                <!-- OVERALL PROGRESS -->
+                <div class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Overall Progress</h3>
+                            <p>Your learning journey so far</p>
+                        </div>
+
+                        <strong id="progressPercent">0%</strong>
+                    </div>
+
+                    <div class="progress-track" id="progressTrack" role="progressbar"
+                        aria-label="Overall study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+
+                        <div id="progressBar" class="progress-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- TODAY'S TASKS -->
+                <div class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Today's Study Focus</h3>
+                            <p>Your selected study day</p>
+                        </div>
+
+                        <button class="text-btn" data-go="planner" type="button">
+                            View Planner →
+                        </button>
+                    </div>
+
+                    <div id="todayTasks" class="task-list"></div>
+
+                </div>
+
+                <!-- METHOD -->
+                <div class="content-card">
+
+                    <h3>Divide &amp; Conquer Method</h3>
+
+                    <p class="muted">
+                        Break difficult topics into five manageable stages.
+                    </p>
+
+                    <div class="method-grid">
+
+                        <div><b>01</b><strong>Understand</strong><small>Learn basics.</small></div>
+                        <div><b>02</b><strong>Divide</strong><small>Break into parts.</small></div>
+                        <div><b>03</b><strong>Practice</strong><small>Solve examples.</small></div>
+                        <div><b>04</b><strong>Combine</strong><small>Connect concepts.</small></div>
+                        <div><b>05</b><strong>Revise</strong><small>Test yourself.</small></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PLANNER -->
+            <section id="planner" class="page-section hidden">
+
+                <div class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>30-Day Study Planner</h3>
+                            <p>Your tasks and progress are saved in this browser.</p>
+                        </div>
+
+                        <span class="tag">120 min/day</span>
+                    </div>
+
+                    <div class="planner-controls">
+                        <label for="daySelect">Select Study Day</label>
+                        <select id="daySelect"></select>
+                    </div>
+
+                    <div id="dayDetails"></div>
+
+                </div>
+
+            </section>
+
+            <!-- SUBJECTS -->
+            <section id="subjects" class="page-section hidden">
+
+                <div class="content-card">
+                    <h3>BCA Semester-I Subjects</h3>
+                    <p class="muted">Choose a subject to see its learning focus.</p>
+
+                    <div id="subjectGrid" class="subject-grid"></div>
+                </div>
+
+                <div class="content-card">
+                    <h3 id="subjectDetailTitle">Subject Details</h3>
+                    <p id="subjectDetailText" class="muted">
+                        Choose a subject above.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- PROGRESS -->
+            <section id="progress" class="page-section hidden">
+
+                <div class="content-card">
+
+                    <h3>Your Learning Statistics</h3>
+                    <p class="muted">Your progress is stored locally in this browser.</p>
+
+                    <div class="progress-summary">
+
+                        <div>
+                            <span>Completed</span>
+                            <strong id="progressCompleted">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Remaining</span>
+                            <strong id="progressRemaining">90</strong>
+                        </div>
+
+                        <div>
+                            <span>Completion</span>
+                            <strong id="progressRate">0%</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track large" id="progressTrack2" role="progressbar"
+                        aria-label="Study completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+
+                        <div id="progressBar2" class="progress-fill"></div>
+
+                    </div>
+
+                    <p id="motivationText" class="motivation">
+                        Your journey starts with one task!
+                    </p>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h3>Study Tips</h3>
+
+                    <ul class="tips-list">
+                        <li>Study with focus instead of multitasking.</li>
+                        <li>Take short breaks between study sessions.</li>
+                        <li>Practice programming instead of only reading.</li>
+                        <li>Revise previously studied topics regularly.</li>
+                        <li>Test yourself to identify weak areas.</li>
+                    </ul>
+
+                </div>
+
+            </section>
+
+            <footer>
+                Made with focus &amp; consistency · Divya's StudySpace
+            </footer>
+
+            <!-- PHASE 5 - FOCUS MODE -->
+<section id="focus" class="page-section hidden">
+
+    <div class="content-card focus-card">
+
+        <div class="focus-heading">
+            <div>
+                <span class="eyebrow">STAY CONSISTENT</span>
+                <h3>Focus Mode</h3>
+                <p class="muted">
+                    One task at a time. Give your learning your full attention.
+                </p>
+            </div>
+
+            <span class="focus-status" id="focusStatus">
+                Ready to focus
+            </span>
+        </div>
+
+        <div class="focus-mode-switch">
+            <button type="button" class="focus-mode-btn active"
+                data-focus-mode="focus">
+                Focus
+            </button>
+
+            <button type="button" class="focus-mode-btn"
+                data-focus-mode="shortBreak">
+                Short Break
+            </button>
+
+            <button type="button" class="focus-mode-btn"
+                data-focus-mode="longBreak">
+                Long Break
+            </button>
+        </div>
+
+        <div class="focus-timer-wrapper">
+
+            <div class="focus-timer-ring" id="focusTimerRing">
+                <div class="focus-timer-inner">
+                    <span id="focusModeLabel">FOCUS SESSION</span>
+                    <strong id="focusTimer">25:00</strong>
+                    <small id="focusTimerHint">Time to concentrate</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="focus-controls">
+            <button type="button" id="focusStartPause"
+                class="focus-primary-btn">
+                Start Focus
+            </button>
+
+            <button type="button" id="focusReset"
+                class="focus-secondary-btn">
+                Reset
+            </button>
+        </div>
+
+        <div class="focus-custom">
+            <label for="focusCustomMinutes">
+                Custom focus duration
+            </label>
+
+            <div>
+                <input
+                    type="number"
+                    id="focusCustomMinutes"
+                    min="1"
+                    max="180"
+                    value="25"
+                >
+
+                <button type="button" id="focusApplyCustom">
+                    Apply
+                </button>
+            </div>
+
+            <small>Choose between 1 and 180 minutes.</small>
+        </div>
+
+    </div>
+
+    <div class="focus-stats-grid">
+
+        <div class="content-card focus-stat-card">
+            <span>COMPLETED SESSIONS</span>
+            <strong id="focusCompletedSessions">0</strong>
+            <small>Your total focus sessions</small>
+        </div>
+
+        <div class="content-card focus-stat-card">
+            <span>TOTAL FOCUS TIME</span>
+            <strong id="focusTotalTime">0 min</strong>
+            <small>Time spent in completed focus sessions</small>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+
+        <div class="section-heading">
+            <div>
+                <h3>Recent Focus Sessions</h3>
+                <p>Your latest completed focus sessions.</p>
+            </div>
+        </div>
+
+        <div id="focusSessionHistory" class="focus-history">
+            <p class="muted">No completed sessions yet.</p>
+        </div>
+
+    </div>
+
+</section>
+        </main>
+
+    </div>
+
+</body>
+
+</html>
